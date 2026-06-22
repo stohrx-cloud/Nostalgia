@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nostalgia Latin Market | Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        color: #4a3e2b;
+        background-color: #faf7f2;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: 0.5px;
+    }
+
+    /* -------------------------------------------------- */
+    /* HEADER — IDENTICAL TO CATERING PAGE                */
+    /* -------------------------------------------------- */
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(90, 62, 43, 0.92);
+        backdrop-filter: blur(6px);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        transition: transform 0.35s ease;
+    }
+
+    header img {
+        height: 48px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: flex;
+        gap: 12px;
+    }
+
+    nav a {
+        color: #f5e9d8;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: 0.2s;
+        font-size: 1rem;
+    }
+
+    nav a:hover {
+        background-color: rgba(255,255,255,0.1);
+        color: white;
+    }
+
+    @media (max-width: 600px) {
+        nav a {
+            font-size: 0.85rem;
+            padding: 4px 6px;
+        }
+        header img {
+            height: 40px;
+        }
+    }
+
+    /* -------------------------------------------------- */
+    /* HERO SLIDER                                        */
+    /* -------------------------------------------------- */
+    .hero-slider {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        margin-top: 0;
+    }
+
+    @media (max-width: 600px) {
+        .hero-slider {
+            height: 100svh;
+        }
+    }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+    }
+
+    .slide.active { opacity: 1; }
+
+    .hero-buttons {
+        position: absolute;
+        bottom: 60px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        z-index: 10;
+    }
+
+    @media (max-width: 600px) {
+        .hero-buttons {
+            top: 50%;
+            bottom: auto;
+            transform: translateY(-50%);
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 20px;
+        }
+    }
+
+    .hero-btn {
+        background-color: rgba(90, 62, 43, 0.95);
+        color: #ffffff;
+        padding: 22px 44px;
+        font-size: 1.6rem;
+        border-radius: 14px;
+        font-weight: 700;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+        text-decoration: none;
+        transition: 0.3s;
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        .hero-btn {
+            width: 100%;
+            padding: 18px 0;
+            font-size: 1.3rem;
+        }
+    }
+
+    .hero-btn:hover {
+        background-color: #b33a2b;
+        transform: translateY(-6px);
+    }
+
+    .divider {
+        width: 100%;
+        height: 14px;
+        background: repeating-linear-gradient(
+            45deg,
+            #b33a2b,
+            #b33a2b 10px,
+            #e6b325 10px,
+            #e6b325 20px,
+            #2b7a3b 20px,
+            #2b7a3b 30px
+        );
+        margin: 0;
+    }
+
+    section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 20px 140px;
+    }
+
+    .section-title {
+        font-size: 2.4rem;
+        margin-bottom: 4px;
+        font-weight: 600;
+        color: #5a3e2b;
+        text-align: center;
+    }
+
+    /* -------------------------------------------------- */
+    /* PREPARED FOODS                                     */
+    /* -------------------------------------------------- */
+    .prepared-wrapper {
+        display: flex;
+        gap: 40px;
+        margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+        .prepared-wrapper {
+            flex-direction: column;
+            gap: 24px;
+        }
+    }
+
+    .prepared-left {
+        width: 60%;
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        background-size: cover;
+        background-position: center;
+        background-image: url('https://thumbs.dreamstime.com/b/tacos-nachos-shop-window-colorful-fillings-toppings-ready-to-eat-delicious-mexican-food-displayed-390496150.jpg');
+        height: 360px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .prepared-left:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
+
+    @media (max-width: 600px) {
+        .prepared-left {
+            width: 100%;
+            height: 240px;
+        }
+    }
+
+    .prepared-left-label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0,0,0,0.55);
+        padding: 18px 32px;
+        border-radius: 12px;
+        color: white;
+        font-size: 1.8rem;
+        font-weight: 600;
+        text-align: center;
+        font-family: 'Cormorant Garamond', serif;
+    }
+
+    @media (max-width: 600px) {
+        .prepared-left-label {
+            font-size: 1.4rem;
+            padding: 14px 22px;
+        }
+    }
+
+    .prepared-right {
+        width: 40%;
+        background-color: #f5e9d8;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    @media (max-width: 600px) {
+        .prepared-right {
+            width: 100%;
+        }
+    }
+
+    .hours-title {
+        font-size: 1.4rem;
+        font-weight: 700; /* BOLD */
+        margin-bottom: 10px;
+        color: #5a3e2b;
+    }
+
+    /* -------------------------------------------------- */
+    /* PRODUCTS                                            */
+    /* -------------------------------------------------- */
+    .products-bg {
+        background-color: #efe3d3;
+        width: 100%;
+        padding: 0;
+    }
+
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 30px;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 1100px) {
+        .category-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+        .category-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 450px) {
+        .category-grid { grid-template-columns: 1fr; }
+    }
+
+    .category-item {
+        text-decoration: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .category-item:hover {
+        transform: translateY(-6px);
+    }
+
+    .cat-img {
+        width: 100%;
+        height: 160px;
+        border-radius: 14px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    @media (max-width: 450px) {
+        .cat-img { height: 200px; }
+    }
+
+    .cat-label {
+        margin-top: 12px;
+        font-weight: 600;
+        color: #5a3e2b;
+        transition: color 0.25s ease;
+    }
+
+    .category-item:hover .cat-label {
+        color: #b33a2b;
+        text-decoration: none;
+    }
+
+    /* FOOTER */
+    footer {
+        background-color: #5a3e2b;
+        color: #f5e9d8;
+        text-align: center;
+        padding: 40px 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<header id="navbar">
+    <a href="index.html">
+        <img id="logo" src="https://nostalgialatinmarket.com/wp-content/uploads/2015/05/cropped-Logo-Nostalgia.png">
+    </a>
+    <nav>
+        <a href="store.html">Prepared Foods and Store</a>
+        <a href="catering.html">Catering and Events</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero-slider">
+    <div class="slide active" style="background-image:url('https://nostalgialatinmarket.com/wp-content/uploads/2016/01/Fresh-Salsas.jpg');"></div>
+    <div class="slide" style="background-image:url('https://nostalgialatinmarket.com/wp-content/uploads/2016/01/Green-Enchiladas.jpg');"></div>
+    <div class="slide" style="background-image:url('https://nostalgialatinmarket.com/wp-content/uploads/2016/01/Argentinian-Empanadas.jpg');"></div>
+    <div class="slide" style="background-image:url('https://nostalgialatinmarket.com/wp-content/uploads/2016/01/Chicken-Tamales.jpg');"></div>
+
+    <div class="hero-buttons">
+        <a class="hero-btn" href="#preparedfoods">Ready to Eat</a>
+        <a class="hero-btn" href="#products">Products Shop</a>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PREPARED FOODS SECTION -->
+<section id="preparedfoods">
+    <h2 class="section-title">Prepared Foods</h2>
+    <p style="text-align:center; font-size:1.1rem; color:#7a5a45;">
+        Whether it's a quick bite for lunch or dinner with the whole family, we've got you covered.
+    </p>
+
+    <div class="prepared-wrapper">
+
+        <a href="ready-to-eat.html" class="prepared-left">
+            <div class="prepared-left-label">Explore our Ready to Eat Foods</div>
+        </a>
+
+        <div class="prepared-right">
+            <div class="hours-title">Pickup Hours</div>
+            <div class="hours-list">
+                <p>Monday: 10am – 7pm</p>
+                <p>Tuesday: 10am – 7pm</p>
+                <p>Wednesday: 10am – 7pm</p>
+                <p>Thursday: 10am – 7pm</p>
+                <p>Friday: 10am – 8pm</p>
+                <p>Saturday: 10am – 8pm</p>
+                <p>Sunday: 11am – 6pm</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCTS SECTION -->
+<div class="products-bg">
+<section id="products">
+    <h2 class="section-title">Our Products</h2>
+
+    <div class="category-grid">
+
+        <a href="tortillas-flours.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://www.biggerbolderbaking.com/wp-content/uploads/2016/04/Homemade-Flour-Tortillas-Thumbnail.jpg');"></div>
+            <p class="cat-label">Tortillas, Tostadas, & Flours</p>
+        </a>
+
+        <a href="spices-seasonings.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://sohappyyoulikedit.com/wp-content/uploads/2021/01/Spices.jpg');"></div>
+            <p class="cat-label">Spices & Seasonings</p>
+        </a>
+
+        <a href="condiments-salsas.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://shewearsmanyhats.com/wp-content/uploads/2014/08/spicy-roasted-tomato-chipotle-salsa-1.jpg');"></div>
+            <p class="cat-label">Condiments, Dips & Salsas</p>
+        </a>
+
+        <a href="cheeses-crema-chorizos.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://cdn.britannica.com/14/167214-050-3F143067/Cheese-assortment-Blue-cheese-swiss-Brie-parmesan.jpg');"></div>
+            <p class="cat-label">Cheeses, Crema & Chorizos</p>
+        </a>
+
+        <a href="canned-bottled.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://extension.umaine.edu/food-health/wp-content/uploads/sites/9/2022/12/Canned-Food-Blog.png');"></div>
+            <p class="cat-label">Canned & Bottled Products</p>
+        </a>
+
+        <a href="frozen-products.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://www.farmboy.ca/wp-content/uploads/2025/12/frozenfood-1-1024x683.png');"></div>
+            <p class="cat-label">Frozen Products</p>
+        </a>
+
+        <a href="grains-snacks.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://swolverine.com/cdn/shop/articles/What_Are_Whole_Grains_And_Why_Are_They_Important_-_Swolverine.jpg?v=1600716204&width=1600');"></div>
+            <p class="cat-label">Grains, Chips & Snacks</p>
+        </a>
+
+        <a href="beverages.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ3kMIXkAqvZBl5_yQf4vF0hqLAjH6jT8_jg&s');"></div>
+            <p class="cat-label">Beverages</p>
+        </a>
+
+        <a href="candies-desserts.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://food.fnr.sndimg.com/content/dam/images/food/fullset/2022/10/05/fn_sour-candy-ranked-getty_s4x3.jpg.rend.hgtvcom.1280.960.85.suffix/1664993358924.webp');"></div>
+            <p class="cat-label">Candies & Desserts</p>
+        </a>
+
+        <a href="all-products.html" class="category-item">
+            <div class="cat-img" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiEJbJmAjuUvEfTTDeq90pRgOuatJUmMLeMg&s');"></div>
+            <p class="cat-label">All</p>
+        </a>
+
+    </div>
+</section>
+</div>
+
+<footer>
+    © 2026 Nostalgia Latin Market — Oakville, Ontario
+</footer>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 5000);
+</script>
+
+</body>
+</html>

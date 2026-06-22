@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ready to Eat | Nostalgia Latin Market</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        color: #4a3e2b;
+        background-color: #faf7f2;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: 0.5px;
+    }
+
+    /* ⭐ EXACT CATERING NAVBAR */
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(90, 62, 43, 0.92);
+        backdrop-filter: blur(6px);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        transition: transform 0.35s ease;
+    }
+
+    header.hide { transform: translateY(-100%); }
+
+    header img {
+        height: 48px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: flex;
+        gap: 12px;
+    }
+
+    nav a {
+        color: #f5e9d8;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: 0.2s;
+        font-size: 1rem;
+    }
+
+    nav a:hover {
+        background-color: rgba(255,255,255,0.1);
+        color: white;
+    }
+
+    @media (max-width: 600px) {
+        nav a {
+            font-size: 0.85rem;
+            padding: 4px 6px;
+        }
+        header img {
+            height: 40px;
+        }
+    }
+
+    /* ⭐ HERO WITH SEMICIRCLE BOTTOM */
+    .hero {
+        width: 100%;
+        height: 60vh;
+        min-height: 500px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        margin-top: 0;
+
+        /* ⭐ Rounded bottom */
+        border-bottom-left-radius: 50% 12%;
+        border-bottom-right-radius: 50% 12%;
+        overflow: hidden;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.45));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        padding: 0 20px;
+        padding-bottom: 60px; /* lowers text into the curve */
+    }
+
+    .hero-overlay h1 {
+        font-size: 3.2rem;
+        margin: 0;
+        text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+    }
+
+    @media (max-width: 700px) {
+        .hero-overlay h1 { font-size: 2.2rem; }
+    }
+
+    /* SECTION */
+    section {
+        padding: 80px 20px 100px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .section-title {
+        font-size: 2.4rem;
+        text-align: center;
+        color: #5a3e2b;
+        margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #7a5a45;
+        margin-bottom: 40px;
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 700px) {
+        .section-title { font-size: 2rem; }
+        .section-subtitle { font-size: 1rem; }
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+    }
+
+    @media (max-width: 1100px) {
+        .product-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+        .product-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 650px) {
+        .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 420px) {
+        .product-grid { grid-template-columns: repeat(1, 1fr); }
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+        overflow: hidden;
+        transition: 0.25s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .product-img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        margin: 0 0 4px;
+        font-size: 0.95rem;
+        color: #5a3e2b;
+        font-weight: 600;
+    }
+
+    .product-info p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #7a5a45;
+    }
+
+    footer {
+        background-color: #5a3e2b;
+        color: #f5e9d8;
+        text-align: center;
+        padding: 40px 20px;
+        margin-top: 40px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ⭐ EXACT CATERING NAVBAR -->
+<header id="navbar">
+    <a href="index.html">
+        <img id="logo" src="https://nostalgialatinmarket.com/wp-content/uploads/2015/05/cropped-Logo-Nostalgia.png">
+    </a>
+    <nav>
+        <a href="store.html">Prepared Foods and Store</a>
+        <a href="catering.html">Catering and Events</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<!-- ⭐ HERO WITH SEMICIRCLE -->
+<div class="hero" style="background-image:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1600&q=80');">
+    <div class="hero-overlay">
+        <h1>Ready to Eat</h1>
+    </div>
+</div>
+
+<section>
+    <h2 class="section-title">Fresh, Ready-to-Eat Meals</h2>
+    <p class="section-subtitle">
+        Authentic Latin dishes prepared daily — grab, heat, and enjoy.  
+        Perfect for lunch, dinner, or a quick bite on the go.
+    </p>
+
+    <div class="product-grid">
+
+        <!-- ⭐ ALL 25 PRODUCTS (same as tortillas page) -->
+        <!-- 1 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://i5.walmartimages.ca/images/Enlarge/094/514/6000200094514.jpg');"></div>
+            <div class="product-info">
+                <h3>Mission Corn Tortillas</h3>
+                <p>30 count</p>
+                <p><strong>$4.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://i5.walmartimages.ca/images/Enlarge/094/516/6000200094516.jpg');"></div>
+            <div class="product-info">
+                <h3>Mission Flour Tortillas</h3>
+                <p>10 count</p>
+                <p><strong>$3.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://i5.walmartimages.ca/images/Enlarge/094/520/6000200094520.jpg');"></div>
+            <div class="product-info">
+                <h3>Guerrero White Corn Tortillas</h3>
+                <p>30 count</p>
+                <p><strong>$4.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://i5.walmartimages.ca/images/Enlarge/094/521/6000200094521.jpg');"></div>
+            <div class="product-info">
+                <h3>Guerrero Yellow Corn Tortillas</h3>
+                <p>30 count</p>
+                <p><strong>$4.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81kGugHgdwL.jpg');"></div>
+            <div class="product-info">
+                <h3>Charras Tostadas</h3>
+                <p>22 count</p>
+                <p><strong>$3.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81uY+5T2ZJL.jpg');"></div>
+            <div class="product-info">
+                <h3>Sanissimo Baked Tostadas</h3>
+                <p>200g</p>
+                <p><strong>$4.29</strong></p>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/71x0ewsGQHL.jpg');"></div>
+            <div class="product-info">
+                <h3>Maseca Corn Flour</h3>
+                <p>1kg</p>
+                <p><strong>$5.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/71pZJYG1YJL.jpg');"></div>
+            <div class="product-info">
+                <h3>Maseca Corn Flour</h3>
+                <p>4kg</p>
+                <p><strong>$12.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/71pQn2ATqLL.jpg');"></div>
+            <div class="product-info">
+                <h3>Cast Iron Tortilla Press</h3>
+                <p>8-inch</p>
+                <p><strong>$29.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81z8VnXWJ-L.jpg');"></div>
+            <div class="product-info">
+                <h3>Nixtamal Corn Tortillas</h3>
+                <p>12 count</p>
+                <p><strong>$6.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81p8p7t7JQL.jpg');"></div>
+            <div class="product-info">
+                <h3>Blue Corn Tortillas</h3>
+                <p>12 count</p>
+                <p><strong>$6.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81z8VnXWJ-L.jpg');"></div>
+            <div class="product-info">
+                <h3>Organic Corn Tortillas</h3>
+                <p>Gluten-free</p>
+                <p><strong>$5.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://i5.walmartimages.ca/images/Enlarge/094/516/6000200094516.jpg');"></div>
+            <div class="product-info">
+                <h3>Large Flour Tortillas</h3>
+                <p>Burrito size</p>
+                <p><strong>$4.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://i5.walmartimages.ca/images/Enlarge/094/516/6000200094516.jpg');"></div>
+            <div class="product-info">
+                <h3>Small Flour Tortillas</h3>
+                <p>Fajita size</p>
+                <p><strong>$3.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81Q8fJt0HJL.jpg');"></div>
+            <div class="product-info">
+                <h3>Mini Tostadas</h3>
+                <p>Snack size</p>
+                <p><strong>$3.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/71x0ewsGQHL.jpg');"></div>
+            <div class="product-info">
+                <h3>Maseca Tamal Flour</h3>
+                <p>1.8kg</p>
+                <p><strong>$7.99</strong></p>
+            </div>
+        </div>
+
+        <!-- 17 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/71pZJYG1YJL.jpg');"></div>
+            <div class="product-info">
+                <h3>Harina para Hotcakes</h3>
+                <p>Mexican pancake mix</p>
+                <p><strong>$4.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 18 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/71pZJYG1YJL.jpg');"></div>
+            <div class="product-info">
+                <h3>Churro Flour Mix</h3>
+                <p>500g</p>
+                <p><strong>$5.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 19 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81z8VnXWJ-L.jpg');"></div>
+            <div class="product-info">
+                <h3>Mexican Tortilla Chips</h3>
+                <p>Restaurant style</p>
+                <p><strong>$4.29</strong></p>
+            </div>
+        </div>
+
+        <!-- 20 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81uY+5T2ZJL.jpg');"></div>
+            <div class="product-info">
+                <h3>Baked Tostadas</h3>
+                <p>Low fat</p>
+                <p><strong>$4.29</strong></p>
+            </div>
+        </div>
+
+        <!-- 21 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/71x0ewsGQHL.jpg');"></div>
+            <div class="product-info">
+                <h3>Nixtamalized Corn Flour</h3>
+                <p>Stone-ground</p>
+                <p><strong>$6.49</strong></p>
+            </div>
+        </div>
+
+        <!-- 22 -->
+        <div class="product-card">
+            <div class="product-img" style="background-image:url('https://m.media-amazon.com/images/I/81p8p7t7JQL.jpg');"></div>
+            <div class="product-info">
+                <h3>Blue Corn Masa</h3>

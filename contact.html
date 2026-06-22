@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Nostalgia Latin Market</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        color: #4a3e2b;
+        background-color: #faf7f2;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: 0.5px;
+    }
+
+    /* HEADER */
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background-color: rgba(90, 62, 43, 0.92);
+        backdrop-filter: blur(6px);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        transition: transform 0.35s ease;
+    }
+
+    header.hide { transform: translateY(-100%); }
+
+    header img {
+        height: 48px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: flex;
+        gap: 12px;
+    }
+
+    nav a {
+        color: #f5e9d8;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: 0.2s;
+        font-size: 1rem;
+    }
+
+    nav a:hover {
+        background-color: rgba(255,255,255,0.1);
+        color: white;
+    }
+
+    @media (max-width: 600px) {
+        nav a {
+            font-size: 0.85rem;
+            padding: 4px 6px;
+        }
+        header img {
+            height: 40px;
+        }
+    }
+
+    /* PAGE WRAPPER — FIXED TOP SPACING */
+    .page-wrapper {
+        padding: 140px 20px 80px; /* ensures ribbon never covers content */
+        max-width: 700px;
+        margin: auto;
+        text-align: center;
+    }
+
+    .page-wrapper h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        color: #5a3e2b;
+    }
+
+    .page-wrapper p {
+        font-size: 1.1rem;
+        color: #7a5a45;
+        margin-bottom: 40px;
+    }
+
+    @media (max-width: 700px) {
+        .page-wrapper h1 { font-size: 2.2rem; }
+        .page-wrapper p { font-size: 1rem; }
+    }
+
+    /* FORM */
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background: #f7f2e8;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .contact-form label {
+        text-align: left;
+        font-weight: 600;
+        color: #5a3e2b;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        background: white;
+    }
+
+    .contact-form textarea {
+        height: 140px;
+        resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+        outline: 2px solid #e6b325;
+    }
+
+    /* SEND BUTTON */
+    .send-button {
+        margin-top: 10px;
+        padding: 16px;
+        background-color: #5a3e2b;
+        color: white;
+        font-weight: 700;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        transition: 0.3s ease;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .send-button:hover {
+        background-color: #7a543c;
+        transform: translateY(-3px);
+    }
+
+    /* CALL BUTTON — MOBILE ONLY */
+    .call-button {
+        display: none;
+        margin-top: 25px;
+        padding: 16px;
+        background-color: #b33a2b;
+        color: white;
+        font-weight: 700;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        transition: 0.3s ease;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .call-button:hover {
+        background-color: #992f23;
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 700px) {
+        .call-button {
+            display: block;
+        }
+    }
+
+    /* FOOTER */
+    footer {
+        background-color: #5a3e2b;
+        color: #f5e9d8;
+        text-align: center;
+        padding: 40px 20px;
+        margin-top: 60px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="navbar">
+    <a href="index.html">
+        <img id="logo" src="https://nostalgialatinmarket.com/wp-content/uploads/2015/05/cropped-Logo-Nostalgia.png">
+    </a>
+    <nav>
+        <a href="store.html">Prepared Foods and Store</a>
+        <a href="catering.html">Catering and Events</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<!-- PAGE CONTENT -->
+<div class="page-wrapper">
+    <h1>Contact Us</h1>
+    <p>Have a question, catering request, or want to sign up for a cooking class?  
+       Send us a message or call us directly.</p>
+
+    <!-- EMAIL FORM -->
+    <form class="contact-form" action="https://formsubmit.co/stohrx@gmail.com" method="POST">
+
+        <input type="hidden" name="_subject" value="New Contact Form Submission">
+        <input type="hidden" name="_template" value="table">
+
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Your Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Your Phone</label>
+        <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+        <label>Your Message</label>
+        <textarea name="message" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit" class="send-button">Send Message</button>
+    </form>
+
+    <!-- CALL BUTTON (phones only) -->
+    <a class="call-button" href="tel:9058459262">Call Us Now</a>
+</div>
+
+<footer>
+    © 2026 Nostalgia Latin Market — Oakville, Ontario
+</footer>
+
+<script>
+/* NAV HIDE ON SCROLL */
+let lastScroll = 0;
+const nav = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > lastScroll && currentScroll > 80) {
+        nav.classList.add("hide");
+    } else {
+        nav.classList.remove("hide");
+    }
+
+    lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+});
+</script>
+
+</body>
+</html>
